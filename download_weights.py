@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import os
+import shutil
 import sys
 import urllib.request
+import zipfile
 from pathlib import Path
 
 CHUNK_SIZE = 1024 * 1024  # 1 MB
@@ -14,8 +16,32 @@ def get_default_checkpoint_path() -> Path:
     return Path(env_path) if env_path else base_dir / "weights" / "best_model.pt"
 
 
+def _extract_if_wrapped_zip(tmp_path: Path, dest: Path) -> bool:
+    """If tmp_path is a zip archive containing a .pt file, extract it to dest.
+
+    Note: raw PyTorch .pt checkpoints are zip files internally, so we specifically
+    look for a nested *.pt member before treating the download as a wrapper archive.
+    """
+    if not zipfile.is_zipfile(tmp_path):
+        return False
+
+    with zipfile.ZipFile(tmp_path, "r") as zf:
+        pt_members = [m for m in zf.namelist() if m.lower().endswith(".pt")]
+        if not pt_members:
+            return False
+
+        member = pt_members[0]
+        print(f"[weights] Extracting {member} from zip archive -> {dest}")
+        extract_tmp = dest.with_suffix(dest.suffix + ".extract.tmp")
+        with zf.open(member, "r") as src, open(extract_tmp, "wb") as out:
+            shutil.copyfileobj(src, out, length=CHUNK_SIZE)
+        extract_tmp.replace(dest)
+    tmp_path.unlink(missing_ok=True)
+    return True
+
+
 def download_if_needed(target_path: Path | None = None, url: str | None = None) -> bool:
-    """Download model weights from MODEL_URL if target_path does not exist yet."""
+    """Download model weights (.pt or .zip containing .pt) from MODEL_URL if missing."""
     dest = Path(target_path) if target_path is not None else get_default_checkpoint_path()
     model_url = (url if url is not None else os.getenv("MODEL_URL", "")).strip()
 
@@ -49,8 +75,12 @@ def download_if_needed(target_path: Path | None = None, url: str | None = None) 
                 downloaded += len(chunk)
                 if total_int and downloaded % (50 * CHUNK_SIZE) == 0:
                     print(f"[weights] {downloaded / (1024 * 1024):.0f}/{total_int / (1024 * 1024):.0f} MB")
-        tmp_path.replace(dest)
-        print(f"[weights] Downloaded successfully ({downloaded / (1024 * 1024):.1f} MB)")
+
+        if not _extract_if_wrapped_zip(tmp_path, dest):
+            tmp_path.replace(dest)
+
+        final_mb = dest.stat().st_size / (1024 * 1024)
+        print(f"[weights] Ready: {dest} ({final_mb:.1f} MB)")
         return True
     except Exception as exc:
         if tmp_path.exists():

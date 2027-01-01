@@ -4,6 +4,7 @@
 *.ckpt
 *.safetensors
 *.onnx
+*.zip
 
 # Python
 __pycache__/
