@@ -1,0 +1,18 @@
+# Model weights (>100 MB GitHub limit)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Local datasets / OS
+Data/
+.DS_Store
+Thumbs.db

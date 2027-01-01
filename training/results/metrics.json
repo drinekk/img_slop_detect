@@ -1,0 +1,114 @@
+{
+  "model_name": "vit_base_patch16_siglip_384",
+  "img_size": 384,
+  "mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "threshold": 0.88,
+  "val_metrics": {
+    "roc_auc": 0.9976171101485148,
+    "f1": 0.9815850049325879,
+    "accuracy": 0.9820224719101124
+  },
+  "test_metrics": {
+    "roc_auc": 0.9982028414714617,
+    "f1": 0.9820929850501068,
+    "accuracy": 0.9825068207350345
+  },
+  "per_source": {
+    "anwerfatehy": {
+      "n": 131,
+      "acc": 0.9847328244274809,
+      "mean_prob_ai": 0.96337890625
+    },
+    "coco_real": {
+      "n": 1000,
+      "acc": 0.972,
+      "mean_prob_ai": 0.06787109375
+    },
+    "dalle3_ai": {
+      "n": 300,
+      "acc": 0.9933333333333333,
+      "mean_prob_ai": 0.97314453125
+    },
+    "docvqa_real": {
+      "n": 250,
+      "acc": 1.0,
+      "mean_prob_ai": 0.023040771484375
+    },
+    "fashion_real": {
+      "n": 350,
+      "acc": 1.0,
+      "mean_prob_ai": 0.0235443115234375
+    },
+    "ffhq_real": {
+      "n": 300,
+      "acc": 1.0,
+      "mean_prob_ai": 0.0269317626953125
+    },
+    "food101_real": {
+      "n": 300,
+      "acc": 0.9966666666666667,
+      "mean_prob_ai": 0.0276031494140625
+    },
+    "gpt4o_ai": {
+      "n": 400,
+      "acc": 0.9925,
+      "mean_prob_ai": 0.97119140625
+    },
+    "gpt_image_1": {
+      "n": 200,
+      "acc": 0.99,
+      "mean_prob_ai": 0.96923828125
+    },
+    "humaisk": {
+      "n": 1250,
+      "acc": 0.9488,
+      "mean_prob_ai": 0.5166015625
+    },
+    "midjourney_v6": {
+      "n": 400,
+      "acc": 0.99,
+      "mean_prob_ai": 0.9716796875
+    },
+    "nano_banana_ai": {
+      "n": 350,
+      "acc": 1.0,
+      "mean_prob_ai": 0.9765625
+    },
+    "recraft_v3_ai": {
+      "n": 250,
+      "acc": 1.0,
+      "mean_prob_ai": 0.97802734375
+    },
+    "rk34th_ecommerce": {
+      "n": 400,
+      "acc": 1.0,
+      "mean_prob_ai": 0.97705078125
+    },
+    "textvqa_real": {
+      "n": 350,
+      "acc": 0.9914285714285714,
+      "mean_prob_ai": 0.042236328125
+    }
+  },
+  "ood_generators": {
+    "FLUX.2-klein-4B": {
+      "n": 250,
+      "recall_ai": 1.0,
+      "mean_prob_ai": 0.97705078125
+    },
+    "Kolors": {
+      "n": 100,
+      "recall_ai": 1.0,
+      "mean_prob_ai": 0.97705078125
+    }
+  }
+}
