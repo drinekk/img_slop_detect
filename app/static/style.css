@@ -93,26 +93,6 @@ h1, h2, h3, .brand-name, .stat-value {
   letter-spacing: -0.02em;
 }
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.nav-link {
-  text-decoration: none;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 500;
-  transition: color 0.15s ease;
-}
-
-.nav-link:hover,
-.nav-link.is-active {
-  color: var(--ink);
-  font-weight: 700;
-}
-
 .status-pill {
   display: inline-flex;
   align-items: center;
@@ -742,12 +722,6 @@ kbd {
   .doodle-spark {
     display: none;
   }
-  .nav-links {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    gap: 20px;
-  }
 }
 
 @media (max-width: 720px) {
@@ -785,9 +759,6 @@ kbd {
   .navbar {
     gap: 10px;
     padding: 0;
-  }
-  .nav-links {
-    display: none;
   }
   .brand-mark {
     width: 34px;
