@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 DEFAULT_MODEL_NAME = "vit_base_patch16_siglip_384"
 DEFAULT_IMG_SIZE = 384
@@ -122,6 +122,8 @@ class SlopDetector:
         if not self.is_loaded or self.session is None:
             raise RuntimeError(self.load_error or "Модель не загружена.")
 
+        # Apply EXIF orientation so vertical smartphone photos are not fed sideways
+        image = ImageOps.exif_transpose(image)
         orig_w, orig_h = image.size
         t0 = time.perf_counter()
         x = self._preprocess(image)
