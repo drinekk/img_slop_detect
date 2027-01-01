@@ -31,22 +31,6 @@ img_slop_detect/
 4. **`detection-datasets/coco`** *(добавлен для баланса)* — реальные фотографии MS-COCO 2017 (Real = 0, стриминг-выборка).
 5. **`ashraq/fashion-product-images-small`** *(добавлен для баланса)* — реальные фото товаров e-commerce (Real = 0, стриминг-выборка), компенсирует доменный сдвиг от `rk34th/ai-generated-ecommerce-images`.
 
-## Обучение в Google Colab
-
-1. В подключённом ноутбуке выберите GPU-рантайм (**Среда выполнения → Сменить среду выполнения → T4 / L4 GPU**).
-2. Запустите все ячейки подряд (**Среда выполнения → Выполнить все**).
-3. После завершения обучения скачайте файл `best_model.pt` и положите его в:
-   ```text
-   c:\Projects\img_slop_detect\weights\best_model.pt
-   ```
-
-## Обучение на Kaggle (2× T4 GPU)
-
-1. Загрузите [training/kaggle_train.ipynb](training/kaggle_train.ipynb) в Kaggle Notebooks (**File → Import Notebook**).
-2. В настройках справа укажите **Accelerator: `GPU T4 x2`** и **Internet: `On`**.
-3. Нажмите **Run All** (или **Save Version → Save & Run All**).
-4. После завершения скачайте `best_model.pt` со вкладки **Output** и положите его в `weights/best_model.pt`.
-
 ## Локальный запуск сайта
 
 ```powershell
