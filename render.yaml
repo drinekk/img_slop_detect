@@ -2,11 +2,11 @@ services:
   - type: web
     name: img-slop-detect
     runtime: python
-    buildCommand: pip install -r requirements.txt && python download_weights.py
+    buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     envVars:
       - key: PYTHON_VERSION
         value: "3.11.11"
-      - key: MODEL_URL
-        sync: false
+      - key: ORT_THREADS
+        value: "2"

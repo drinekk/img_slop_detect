@@ -1,0 +1,29 @@
+{
+  "model_name": "vit_base_patch16_siglip_384",
+  "img_size": 384,
+  "mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "threshold": 0.88,
+  "val_metrics": {
+    "roc_auc": 0.9976171101485148,
+    "f1": 0.9815850049325879,
+    "accuracy": 0.9820224719101124
+  },
+  "test_metrics": {
+    "roc_auc": 0.9982028414714617,
+    "f1": 0.9820929850501068,
+    "accuracy": 0.9825068207350345
+  },
+  "class_names": [
+    "real",
+    "ai"
+  ]
+}

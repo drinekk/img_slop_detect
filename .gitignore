@@ -4,6 +4,7 @@
 *.ckpt
 *.safetensors
 *.onnx
+!weights/best_model_int8.onnx
 *.zip
 
 # Python
