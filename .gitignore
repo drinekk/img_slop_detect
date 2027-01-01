@@ -18,3 +18,8 @@ venv/
 Data/
 .DS_Store
 Thumbs.db
+
+# Local helper scripts / Render blueprint
+download_weights.py
+export_onnx.py
+render.yaml
