@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gc
 import os
 import time
 from pathlib import Path
@@ -36,6 +37,11 @@ class SlopDetector:
 
     def load(self) -> bool:
         """Load checkpoint if present. Lazy-imports torch/timm so the UI can run without weights."""
+        if not self.checkpoint_path.exists() and os.getenv("MODEL_URL"):
+            from download_weights import download_if_needed
+
+            download_if_needed(self.checkpoint_path)
+
         if not self.checkpoint_path.exists():
             self.is_loaded = False
             self.load_error = (
@@ -75,6 +81,8 @@ class SlopDetector:
 
             model = timm.create_model(model_name, pretrained=False, num_classes=1)
             model.load_state_dict(state_dict)
+            del ckpt, state_dict
+            gc.collect()
             model.to(device)
             model.eval()
 
